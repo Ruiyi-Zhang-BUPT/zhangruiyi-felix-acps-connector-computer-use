@@ -1,0 +1,66 @@
+{
+  "schema": "acps-r-connector/v0.2",
+  "api_version": "acps-r-connector-api/v0.2",
+  "connector_id": "pilotdeck.computer-use",
+  "version": "0.1.0",
+  "entrypoint": "acps_connector_computer_use:CONNECTOR",
+  "provider_aic": "1.2.156.3088.1.1.34C2.478BDF.3GF546.0JU4",
+  "capabilities": [
+    {
+      "id": "pilotdeck.computer-use.status",
+      "title": "cua-driver 状态",
+      "description": "报告本地 cua-driver 可执行文件与守护进程状态（只读 status 子命令）；不启动后台服务、不修改权限。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "desktop-automation"],
+      "max_data_class": "internal",
+      "allow_raw_sensitive": false,
+      "retention_days": 30
+    },
+    {
+      "id": "pilotdeck.computer-use.list_apps",
+      "title": "列出桌面应用",
+      "description": "通过本地 cua-driver 只读列出当前运行与已安装的桌面应用（list_apps）。需要已运行的守护进程。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "desktop-automation"],
+      "max_data_class": "sensitive_personal",
+      "allow_raw_sensitive": false,
+      "retention_days": 7
+    },
+    {
+      "id": "pilotdeck.computer-use.get_accessibility_tree",
+      "title": "桌面无障碍树快照",
+      "description": "通过本地 cua-driver 读取桌面顶层应用与可见窗口的无障碍树快照（get_accessibility_tree，只读）。需要已运行的守护进程与已授予的无障碍权限。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "desktop-automation"],
+      "max_data_class": "sensitive_personal",
+      "allow_raw_sensitive": false,
+      "retention_days": 7
+    },
+    {
+      "id": "pilotdeck.computer-use.get_desktop_state",
+      "title": "桌面状态截图",
+      "description": "通过本地 cua-driver 捕获当前桌面状态：截图写入本地 PNG 并返回路径、字节数与驱动 JSON 响应（get_desktop_state）。需要已运行的守护进程与屏幕录制权限。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "allowed_purposes": ["tool-invocation", "desktop-automation"],
+      "max_data_class": "sensitive_personal",
+      "allow_raw_sensitive": false,
+      "retention_days": 1
+    }
+  ]
+}
